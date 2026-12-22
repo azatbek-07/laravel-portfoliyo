@@ -3,9 +3,9 @@
 @foreach ($urls as $url)
     <url>
         <loc>{{ $url['loc'] }}</loc>
-@isset($url['lastmod'])
+@if (!empty($url["lastmod"]))
         <lastmod>{{ $url['lastmod'] }}</lastmod>
-@endisset
+@endif
         <changefreq>{{ $url['changefreq'] }}</changefreq>
         <priority>{{ $url['priority'] }}</priority>
     </url>

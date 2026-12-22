@@ -2,17 +2,20 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Lang;
 
 class Project extends Model
 {
-    public const LOCALES = ['ru', 'en', 'kaa'];
+    use HasTranslations;
 
     protected $fillable = [
         'title',
         'slug',
         'description',
+        'content',
         'translations',
         'image',
         'icon',
@@ -37,22 +40,34 @@ class Project extends Model
         return $query->orderBy('sort_order')->orderBy('id');
     }
 
-    protected function translated(string $field): string
+    public function getRouteKeyName(): string
     {
-        $locale = app()->getLocale();
-        $value = $this->translations[$locale][$field] ?? null;
-
-        return filled($value) ? $value : (string) $this->{$field};
+        return 'slug';
     }
 
     public function getTranslatedTitleAttribute(): string
     {
-        return $this->translated('title');
+        return (string) $this->tr('title');
     }
 
     public function getTranslatedDescriptionAttribute(): string
     {
-        return $this->translated('description');
+        return (string) $this->tr('description');
+    }
+
+    /** Long-form case study (markdown); null when nothing was written yet. */
+    public function getContentHtmlAttribute(): ?string
+    {
+        $content = $this->tr('content');
+
+        return filled($content)
+            ? Str::markdown($content, ['html_input' => 'strip', 'allow_unsafe_links' => false])
+            : null;
+    }
+
+    public function getHasLiveDemoAttribute(): bool
+    {
+        return $this->demo_active && $this->demo && $this->demo !== '#';
     }
 
     public function getTranslatedStatusAttribute(): string

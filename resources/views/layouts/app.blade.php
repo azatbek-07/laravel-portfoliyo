@@ -41,7 +41,7 @@
             'name' => 'Azatbek Ermalaev',
             'url' => url('/'),
             'image' => asset('images/rasmim3.jpg'),
-            'jobTitle' => 'Full Stack Developer',
+            'jobTitle' => ['Full Stack Developer', 'Programming Teacher'],
             'alumniOf' => ['@type' => 'CollegeOrUniversity', 'name' => 'Samarkand State University'],
             'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Samarkand', 'addressCountry' => 'UZ'],
             'sameAs' => ['https://github.com/azatbek-07', 'https://t.me/A_z_a_t_b_e_k', 'https://instagram.com/ermalaev_azatbek', 'https://t.me/coderazat'],
@@ -354,6 +354,19 @@
         }
 
         /* Subtle backgrounds, tags, inputs, progress bars */
+        html.dark main .bg-slate-50\/60 {
+            background-color: rgba(17, 34, 64, 0.6) !important;
+        }
+
+        html.dark main .border-slate-200\/70 {
+            border-color: rgba(30, 58, 95, 0.8) !important;
+        }
+
+        html.dark main .bg-cyan-50\/80,
+        html.dark main .border-cyan-100 {
+            border-color: rgba(0, 212, 255, 0.2) !important;
+        }
+
         html.dark main .bg-slate-50 {
             background-color: #0a192f !important;
             border-color: #1e3a5f !important;

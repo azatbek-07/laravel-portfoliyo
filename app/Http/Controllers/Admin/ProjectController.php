@@ -72,6 +72,7 @@ class ProjectController extends Controller
             'title' => 'required|string|max:255',
             'slug' => ['nullable', 'string', 'max:255', 'alpha_dash', Rule::unique('projects', 'slug')->ignore($project)],
             'description' => 'required|string|max:2000',
+            'content' => 'nullable|string|max:50000',
             'status' => ['required', Rule::in(array_keys(self::STATUSES))],
             'gradient' => ['nullable', Rule::in(self::GRADIENTS)],
             'techs' => 'nullable|string|max:500',
@@ -84,6 +85,7 @@ class ProjectController extends Controller
         foreach (Project::LOCALES as $locale) {
             $rules["translations.{$locale}.title"] = 'nullable|string|max:255';
             $rules["translations.{$locale}.description"] = 'nullable|string|max:2000';
+            $rules["translations.{$locale}.content"] = 'nullable|string|max:50000';
         }
         $data = $request->validate($rules);
 

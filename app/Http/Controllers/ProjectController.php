@@ -29,4 +29,11 @@ class ProjectController extends Controller
 
         return view('projects.index', compact('projects', 'statusFilter', 'counts'));
     }
+
+    public function show(Project $project)
+    {
+        $others = Project::ordered()->whereKeyNot($project->id)->take(3)->get();
+
+        return view('projects.show', compact('project', 'others'));
+    }
 }

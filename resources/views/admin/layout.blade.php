@@ -23,6 +23,8 @@
             ['route' => 'admin.dashboard', 'match' => 'admin.dashboard', 'icon' => 'layout-dashboard', 'label' => 'Dashboard'],
             ['route' => 'admin.projects.index', 'match' => 'admin.projects.*', 'icon' => 'folder-kanban', 'label' => 'Loyihalar'],
             ['route' => 'admin.posts.index', 'match' => 'admin.posts.*', 'icon' => 'newspaper', 'label' => 'Blog'],
+            ['route' => 'admin.timeline.index', 'match' => 'admin.timeline.*', 'icon' => 'milestone', 'label' => 'Timeline'],
+            ['route' => 'admin.testimonials.index', 'match' => 'admin.testimonials.*', 'icon' => 'message-square-quote', 'label' => 'Fikrlar'],
             ['route' => 'admin.messages.index', 'match' => 'admin.messages.*', 'icon' => 'inbox', 'label' => 'Xabarlar'],
         ];
         $unreadCount = \App\Models\ContactMessage::unread()->count();

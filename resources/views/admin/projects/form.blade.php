@@ -3,7 +3,6 @@
 @php
     use App\Http\Controllers\Admin\ProjectController as PC;
     $editing = $project->exists;
-    $langNames = ['ru' => 'Ruscha', 'en' => 'Inglizcha', 'kaa' => 'Qoraqalpoqcha'];
 @endphp
 
 @section('title', $editing ? 'Loyihani tahrirlash' : 'Yangi loyiha')
@@ -30,27 +29,15 @@
                     <label class="admin-label" for="description">Tavsif *</label>
                     <textarea id="description" name="description" rows="4" class="admin-input" required>{{ old('description', $project->description) }}</textarea>
                 </div>
-            </section>
-
-            <section class="admin-card p-6">
-                <h2 class="font-semibold text-white mb-1">Tarjimalar</h2>
-                <p class="text-xs text-slate-500 mb-5">Bo'sh qoldirilsa, o'zbekcha matn ko'rsatiladi.</p>
-                <div class="space-y-5">
-                    @foreach (\App\Models\Project::LOCALES as $loc)
-                        <details class="group rounded-xl border border-slate-800 bg-slate-950/40" @if(old("translations.$loc.title", $project->translations[$loc]['title'] ?? null)) open @endif>
-                            <summary class="cursor-pointer list-none flex items-center justify-between px-4 py-3 text-sm font-medium text-slate-300">
-                                <span>{{ $langNames[$loc] }} <span class="text-slate-600 uppercase text-xs ml-1">{{ $loc }}</span></span>
-                                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <div class="px-4 pb-4 space-y-3">
-                                <input name="translations[{{ $loc }}][title]" class="admin-input" placeholder="Nomi"
-                                    value="{{ old("translations.$loc.title", $project->translations[$loc]['title'] ?? '') }}">
-                                <textarea name="translations[{{ $loc }}][description]" rows="3" class="admin-input" placeholder="Tavsif">{{ old("translations.$loc.description", $project->translations[$loc]['description'] ?? '') }}</textarea>
-                            </div>
-                        </details>
-                    @endforeach
+                <div>
+                    <label class="admin-label" for="content">Batafsil (loyiha sahifasi uchun) <span class="text-slate-500 font-normal">— Markdown, ixtiyoriy</span></label>
+                    <textarea id="content" name="content" rows="10" class="admin-input font-mono" placeholder="## Muammo&#10;...&#10;&#10;## Yechim&#10;...&#10;&#10;## Natija&#10;...">{{ old('content', $project->content) }}</textarea>
                 </div>
             </section>
+
+            @include('admin.partials-translations', ['model' => $project, 'fields' => [
+                'title' => ['Nomi', 'input'], 'description' => ['Tavsif', 'textarea'], 'content' => ['Batafsil (Markdown)', 'markdown'],
+            ]])
 
             <section class="admin-card p-6 grid sm:grid-cols-2 gap-5">
                 <div class="sm:col-span-2">

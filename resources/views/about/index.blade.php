@@ -143,6 +143,10 @@
                                     <span>azatbek-07</span>
                                 </a>
                             </div>
+                            <a href="{{ route('resume') }}" target="_blank"
+                                class="mt-5 flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-white text-cyan-700 text-sm font-bold hover:bg-cyan-50 transition-colors">
+                                <i data-lucide="download" class="w-4 h-4"></i> {{ __('resume.download') }}
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -324,28 +328,33 @@
                                     </svg>
                                 </div>
                                 <div>
-                                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">{{ __('about.education') }}</h3>
+                                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">{{ __('about.experience') }}</h3>
                                     <p class="text-sm font-medium text-slate-700">{{ __('about.my_path') }}</p>
                                 </div>
                             </div>
-                            <div class="space-y-4">
-                                <div class="relative pl-6 border-l-2 border-cyan-400 pb-4">
-                                    <div class="absolute -left-1.5 top-0 w-3 h-3 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full shadow-lg shadow-cyan-500/25"></div>
-                                    <h4 class="text-sm font-semibold text-slate-800">{{ __('about.edu_uni_title') }}</h4>
-                                    <p class="text-xs text-slate-500">{{ __('about.edu_uni_faculty') }}</p>
-                                    <div class="flex items-center gap-2 mt-1">
-                                        <span class="text-xs font-medium text-cyan-600 bg-cyan-50 px-2 py-0.5 rounded">{{ __('about.edu_uni_period') }}</span>
-                                        <span class="text-xs text-slate-400">{{ __('about.edu_uni_course') }}</span>
+                            <div class="space-y-1">
+                                @foreach ($timeline as $item)
+                                    <div class="relative pl-7 pb-4 border-l-2 {{ $item->is_current ? 'border-cyan-400' : 'border-slate-200' }} {{ $loop->last ? 'border-transparent!' : '' }}">
+                                        <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full flex items-center justify-center {{ $item->is_current ? 'bg-gradient-to-r from-cyan-500 to-blue-500 shadow-lg shadow-cyan-500/30' : 'bg-slate-300' }}">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                                        </div>
+                                        <div class="flex items-start gap-2">
+                                            <i data-lucide="{{ $item->icon }}" class="w-4 h-4 mt-0.5 shrink-0 {{ $item->is_current ? 'text-cyan-600' : 'text-slate-400' }}"></i>
+                                            <div>
+                                                <h4 class="text-sm font-semibold text-slate-800">{{ $item->tr('title') }}</h4>
+                                                @if ($item->tr('organization'))
+                                                    <p class="text-xs text-slate-500">{{ $item->tr('organization') }}</p>
+                                                @endif
+                                                @if ($item->tr('description'))
+                                                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">{{ $item->tr('description') }}</p>
+                                                @endif
+                                                @if ($item->tr('period') || $item->is_current)
+                                                    <span class="inline-block mt-1.5 text-xs font-medium px-2 py-0.5 rounded {{ $item->is_current ? 'text-cyan-600 bg-cyan-50' : 'text-slate-500 bg-slate-100' }}">{{ $item->tr('period') ?: __('about.now') }}</span>
+                                                @endif
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="relative pl-6 border-l-2 border-slate-200 pb-4">
-                                    <div class="absolute -left-1.5 top-0 w-3 h-3 bg-slate-300 rounded-full"></div>
-                                    <h4 class="text-sm font-semibold text-slate-800">{{ __('about.edu_school_title') }}</h4>
-                                    <p class="text-xs text-slate-500">{{ __('about.edu_school_place') }}</p>
-                                    <div class="flex items-center gap-2 mt-1">
-                                        <span class="text-xs text-slate-400">{{ __('about.edu_school_desc') }}</span>
-                                    </div>
-                                </div>
+                                @endforeach
                             </div>
                         </div>
                     </div>

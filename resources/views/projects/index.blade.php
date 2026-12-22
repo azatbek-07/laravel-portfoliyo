@@ -180,7 +180,7 @@
 
                         {{-- TITLE --}}
                         <h3 class="text-xl font-bold text-slate-800 mb-2.5 group-hover:text-cyan-600 transition-colors">
-                            {{ $project->translated_title }}
+                            <a href="{{ route('projects.show', $project) }}" class="hover:underline underline-offset-4">{{ $project->translated_title }}</a>
                         </h3>
 
                         {{-- DESCRIPTION --}}
@@ -204,6 +204,12 @@
 
                 {{-- BUTTONS --}}
                 <div class="px-6 pb-6 pt-2 flex gap-3">
+
+                    {{-- DETAILS --}}
+                    <a href="{{ route('projects.show', $project) }}" title="{{ __('projects.details') }}" aria-label="{{ __('projects.details') }}"
+                        class="inline-flex items-center justify-center px-3.5 py-2.5 bg-cyan-50 text-cyan-700 rounded-xl border border-cyan-100 hover:bg-cyan-500 hover:text-white transition-all">
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
 
                     {{-- GITHUB --}}
                     @if ($project->github)
