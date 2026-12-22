@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', __('meta.about_title'))
+@section('meta_description', __('meta.about_description'))
 
 @section('content')
 

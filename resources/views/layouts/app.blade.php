@@ -5,6 +5,50 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@yield('title', __('meta.title'))</title>
+    @php
+        $seoTitle = trim($__env->yieldContent('title', __('meta.title')));
+        $seoDescription = trim($__env->yieldContent('meta_description', __('meta.description')));
+        $seoImage = trim($__env->yieldContent('og_image', asset('images/og-default.png')));
+        $seoUrl = url()->current();
+        $ogLocales = ['uz' => 'uz_UZ', 'ru' => 'ru_RU', 'en' => 'en_US', 'kaa' => 'uz_UZ'];
+    @endphp
+    <meta name="description" content="{!! $seoDescription !!}" />
+    <meta name="author" content="Azatbek Ermalaev" />
+    <link rel="canonical" href="{{ $seoUrl }}" />
+    <meta name="theme-color" content="#0a192f" />
+
+    <meta property="og:site_name" content="Azatbek Ermalaev" />
+    <meta property="og:type" content="@yield('og_type', 'website')" />
+    <meta property="og:title" content="{!! $seoTitle !!}" />
+    <meta property="og:description" content="{!! $seoDescription !!}" />
+    <meta property="og:url" content="{{ $seoUrl }}" />
+    <meta property="og:image" content="{!! $seoImage !!}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="{{ $ogLocales[app()->getLocale()] ?? 'uz_UZ' }}" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{!! $seoTitle !!}" />
+    <meta name="twitter:description" content="{!! $seoDescription !!}" />
+    <meta name="twitter:image" content="{!! $seoImage !!}" />
+
+    <link rel="alternate" type="application/rss+xml" title="Azatbek Ermalaev — Blog" href="{{ route('blog.feed') }}" />
+
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'Person',
+            'name' => 'Azatbek Ermalaev',
+            'url' => url('/'),
+            'image' => asset('images/rasmim3.jpg'),
+            'jobTitle' => 'Full Stack Developer',
+            'alumniOf' => ['@type' => 'CollegeOrUniversity', 'name' => 'Samarkand State University'],
+            'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Samarkand', 'addressCountry' => 'UZ'],
+            'sameAs' => ['https://github.com/azatbek-07', 'https://t.me/A_z_a_t_b_e_k', 'https://instagram.com/ermalaev_azatbek', 'https://t.me/coderazat'],
+            'knowsAbout' => ['Laravel', 'PHP', 'JavaScript', 'MySQL', 'Tailwind CSS', 'Telegram Bot API'],
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}
+    </script>
+    @stack('head')
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2" />
     <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('favicon.png') }}?v=2" />
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=2" />
@@ -387,6 +431,11 @@
                         {{ __('nav.services') }}
                     </a>
 
+                    <a href="{{ route('blog.index') }}"
+                        class="nav-link {{ request()->routeIs('blog.*') ? 'active text-cyan' : 'text-gray-600' }} text-sm font-medium">
+                        {{ __('nav.blog') }}
+                    </a>
+
                     {{-- LANGUAGE DROPDOWN (DESKTOP) --}}
                     @php
                         $activeLang = $locales[$currentLocale] ?? $locales['uz'];
@@ -505,6 +554,11 @@
                     {{ __('nav.services') }}
                 </a>
 
+                <a href="{{ route('blog.index') }}" class="block py-3 px-3 rounded-lg text-sm font-medium
+                {{ request()->routeIs('blog.*') ? 'bg-cyan/10 text-cyan' : 'text-gray-600' }}">
+                    {{ __('nav.blog') }}
+                </a>
+
                 <a href="{{ route('contact') }}" class="block py-3 px-3 rounded-lg text-sm font-semibold
                 {{ request()->routeIs('contact') ? 'bg-cyan/10 text-cyan' : 'text-cyan' }}">
                     {{ __('nav.contact') }}
@@ -553,6 +607,9 @@
                         </li>
                         <li><a href="{{ route('services') }}"
                                 class="footer-link-cyan text-sm text-gray-400 hover:text-cyan transition-colors">{{ __('nav.services') }}</a>
+                        </li>
+                        <li><a href="{{ route('blog.index') }}"
+                                class="footer-link-cyan text-sm text-gray-400 hover:text-cyan transition-colors">{{ __('nav.blog') }}</a>
                         </li>
                         <li><a href="{{ route('contact') }}"
                                 class="footer-link-cyan text-sm text-gray-400 hover:text-cyan transition-colors">{{ __('footer.contact') }}</a>

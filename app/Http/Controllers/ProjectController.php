@@ -17,7 +17,7 @@ class ProjectController extends Controller
             'in_progress' => Project::where('status', 'Ishlab chiqilmoqda')->count(),
         ];
 
-        $query = Project::orderBy('id', 'asc');
+        $query = Project::ordered();
 
         if ($statusFilter === 'completed') {
             $query->where('status', 'Yakunlangan');

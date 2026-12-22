@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', __('meta.contact_title'))
+@section('meta_description', __('meta.contact_description'))
 
 @section('content')
     <!-- Contact Content -->

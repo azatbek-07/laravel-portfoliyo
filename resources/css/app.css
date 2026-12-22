@@ -1,1 +1,50 @@
 @import 'tailwindcss';
+
+/* ---------- Admin panel ---------- */
+@layer components {
+    .admin-input {
+        @apply w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20;
+    }
+    .admin-label {
+        @apply block text-sm font-medium text-slate-300 mb-1.5;
+    }
+    .admin-card {
+        @apply rounded-2xl bg-slate-900/70 border border-slate-800;
+    }
+    .admin-btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-4 py-2.5 text-sm transition-colors cursor-pointer;
+    }
+    .admin-btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold px-4 py-2.5 text-sm transition-colors cursor-pointer;
+    }
+}
+
+/* ---------- Blog article typography ---------- */
+.prose-blog { color: #334155; font-size: 1.0625rem; line-height: 1.8; }
+.prose-blog > * + * { margin-top: 1.25em; }
+.prose-blog h1, .prose-blog h2, .prose-blog h3, .prose-blog h4 { color: #0f172a; font-weight: 800; line-height: 1.3; margin-top: 2em; }
+.prose-blog h1 { font-size: 2em; }
+.prose-blog h2 { font-size: 1.6em; }
+.prose-blog h3 { font-size: 1.3em; }
+.prose-blog a { color: #0891b2; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.prose-blog strong { color: #0f172a; font-weight: 700; }
+.prose-blog ul { list-style: disc; padding-left: 1.5em; }
+.prose-blog ol { list-style: decimal; padding-left: 1.5em; }
+.prose-blog li + li { margin-top: .4em; }
+.prose-blog blockquote { border-left: 4px solid #06b6d4; padding: .5em 1.25em; background: rgba(6, 182, 212, .06); border-radius: 0 .75rem .75rem 0; font-style: italic; }
+.prose-blog img { border-radius: 1rem; box-shadow: 0 10px 30px -10px rgba(15, 23, 42, .25); }
+.prose-blog hr { border-color: #e2e8f0; margin: 2.5em 0; }
+.prose-blog :not(pre) > code { background: #e0f2fe; color: #0e7490; padding: .15em .4em; border-radius: .375rem; font-size: .9em; }
+.prose-blog pre { background: #0b1220; color: #e2e8f0; padding: 1.1em 1.3em; border-radius: 1rem; overflow-x: auto; font-size: .875em; line-height: 1.7; border: 1px solid #1e293b; }
+.prose-blog pre code { background: none; padding: 0; color: inherit; }
+.prose-blog table { width: 100%; border-collapse: collapse; font-size: .95em; }
+.prose-blog th, .prose-blog td { border: 1px solid #e2e8f0; padding: .55em .8em; text-align: left; }
+.prose-blog th { background: #f1f5f9; }
+
+html.dark .prose-blog, .prose-blog-dark { color: #cbd5e1; }
+html.dark .prose-blog :is(h1, h2, h3, h4, strong), .prose-blog-dark :is(h1, h2, h3, h4, strong) { color: #f1f5f9; }
+html.dark .prose-blog a, .prose-blog-dark a { color: #22d3ee; }
+html.dark .prose-blog :not(pre) > code, .prose-blog-dark :not(pre) > code { background: rgba(34, 211, 238, .12); color: #67e8f9; }
+html.dark .prose-blog :is(th, td), .prose-blog-dark :is(th, td) { border-color: #334155; }
+html.dark .prose-blog th, .prose-blog-dark th { background: #1e293b; }
+html.dark .prose-blog hr, .prose-blog-dark hr { border-color: #334155; }

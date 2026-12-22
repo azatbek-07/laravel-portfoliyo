@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', __('meta.projects_title'))
+@section('meta_description', __('meta.projects_description'))
 
 @section('content')
 
@@ -106,8 +107,8 @@
             @foreach ($projects as $project)
 
             @php
-                $imagePath = public_path('images/' . $project->image);
-                $hasImage = $project->image && file_exists($imagePath);
+                $imageUrl = $project->image_url;
+                $hasImage = (bool) $imageUrl;
                 $hasLiveDemo = $project->demo_active && $project->demo && $project->demo !== '#';
                 $demoHost = $hasLiveDemo ? parse_url($project->demo, PHP_URL_HOST) : null;
             @endphp
@@ -123,7 +124,7 @@
                         @if ($hasImage)
 
                         <img
-                            src="{{ asset('images/' . $project->image) }}"
+                            src="{{ $imageUrl }}"
                             alt="{{ $project->translated_title }}"
                             class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
 
