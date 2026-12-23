@@ -18,6 +18,8 @@ class SetLocale
         }
 
         App::setLocale($locale);
+        // Carbon'da 'uz' kirillcha; sanalar lotincha chiqishi uchun uz_Latn ishlatamiz
+        \Carbon\Carbon::setLocale($locale === 'uz' ? 'uz_Latn' : $locale);
 
         return $next($request);
     }

@@ -288,7 +288,8 @@
             color: #0a192f !important;
         }
 
-        html.dark main section {
+        html.dark main section,
+        html.dark main article {
             background-image: linear-gradient(to bottom right, #0a192f, #0f172a, #112240) !important;
         }
 
