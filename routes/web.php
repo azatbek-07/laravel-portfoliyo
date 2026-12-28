@@ -48,6 +48,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('auth')->group(function () {
         Route::post('/logout', [Admin\AuthController::class, 'logout'])->name('logout');
         Route::get('/', Admin\DashboardController::class)->name('dashboard');
+        Route::get('/analytics', Admin\AnalyticsController::class)->name('analytics');
 
         Route::resource('projects', Admin\ProjectController::class)->except('show');
 

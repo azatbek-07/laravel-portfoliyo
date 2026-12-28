@@ -21,6 +21,7 @@
     @php
         $nav = [
             ['route' => 'admin.dashboard', 'match' => 'admin.dashboard', 'icon' => 'layout-dashboard', 'label' => 'Dashboard'],
+            ['route' => 'admin.analytics', 'match' => 'admin.analytics', 'icon' => 'chart-no-axes-combined', 'label' => 'Statistika'],
             ['route' => 'admin.projects.index', 'match' => 'admin.projects.*', 'icon' => 'folder-kanban', 'label' => 'Loyihalar'],
             ['route' => 'admin.posts.index', 'match' => 'admin.posts.*', 'icon' => 'newspaper', 'label' => 'Blog'],
             ['route' => 'admin.timeline.index', 'match' => 'admin.timeline.*', 'icon' => 'milestone', 'label' => 'Timeline'],
